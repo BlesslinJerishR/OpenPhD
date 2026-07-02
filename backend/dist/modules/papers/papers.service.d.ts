@@ -1,0 +1,188 @@
+import { Repository } from 'typeorm';
+import { Paper, PaperStatus, PaperVersion, PaperAttestation } from '../../entities';
+import { CacheService } from '../../common/cache/cache.service';
+import { RedisService } from '../../common/redis/redis.service';
+import { CreatePaperDto } from './dto/create-paper.dto';
+import { UpdatePaperDto } from './dto/update-paper.dto';
+import { AttestDto } from './dto/attest.dto';
+import { NewVersionDto } from './dto/new-version.dto';
+import { QueryPapersDto } from './dto/query-papers.dto';
+export declare class PapersService {
+    private papers;
+    private versions;
+    private attestations;
+    private cache;
+    private redis;
+    constructor(papers: Repository<Paper>, versions: Repository<PaperVersion>, attestations: Repository<PaperAttestation>, cache: CacheService, redis: RedisService);
+    private fieldsOfStudy;
+    listFields(): string[];
+    listPublished(query: QueryPapersDto): Promise<{
+        total: number;
+        page: number;
+        limit: number;
+        pages: number;
+        items: {
+            id: string;
+            title: string;
+            abstract: string;
+            doi: string;
+            keywords: string[];
+            authors: string[];
+            fieldOfStudy: string;
+            language: string;
+            status: PaperStatus;
+            pdfUrl: string;
+            sourceUrl: string;
+            version: number;
+            isFeatured: boolean;
+            viewsCount: number;
+            downloadsCount: number;
+            citationsCount: number;
+            publishedAt: Date;
+            createdAt: Date;
+            updatedAt: Date;
+            author: {
+                id: string;
+                fullName: string;
+                displayName: string;
+                institution: string;
+                avatarUrl: string;
+            };
+        }[];
+    }>;
+    getPublished(id: string): Promise<{
+        versions: {
+            id: string;
+            version: number;
+            pdfUrl: string;
+            changelog: string;
+            createdAt: Date;
+        }[];
+        attestations: {
+            id: string;
+            statement: string;
+            signatureHash: string;
+            signedAt: Date;
+            user: {
+                id: string;
+                fullName: string;
+                displayName: string;
+            };
+        }[];
+        id: string;
+        title: string;
+        abstract: string;
+        doi: string;
+        keywords: string[];
+        authors: string[];
+        fieldOfStudy: string;
+        language: string;
+        status: PaperStatus;
+        pdfUrl: string;
+        sourceUrl: string;
+        version: number;
+        isFeatured: boolean;
+        viewsCount: number;
+        downloadsCount: number;
+        citationsCount: number;
+        publishedAt: Date;
+        createdAt: Date;
+        updatedAt: Date;
+        author: {
+            id: string;
+            fullName: string;
+            displayName: string;
+            institution: string;
+            avatarUrl: string;
+        };
+    }>;
+    getVersions(id: string): Promise<PaperVersion[]>;
+    getOwnedDetail(id: string, userId: string): Promise<{
+        versions: {
+            id: string;
+            version: number;
+            pdfUrl: string;
+            changelog: string;
+            createdAt: Date;
+        }[];
+        attestations: {
+            id: string;
+            statement: string;
+            signatureHash: string;
+            signedAt: Date;
+            user: {
+                id: string;
+                fullName: string;
+                displayName: string;
+            };
+        }[];
+        id: string;
+        title: string;
+        abstract: string;
+        doi: string;
+        keywords: string[];
+        authors: string[];
+        fieldOfStudy: string;
+        language: string;
+        status: PaperStatus;
+        pdfUrl: string;
+        sourceUrl: string;
+        version: number;
+        isFeatured: boolean;
+        viewsCount: number;
+        downloadsCount: number;
+        citationsCount: number;
+        publishedAt: Date;
+        createdAt: Date;
+        updatedAt: Date;
+        author: {
+            id: string;
+            fullName: string;
+            displayName: string;
+            institution: string;
+            avatarUrl: string;
+        };
+    }>;
+    listMine(userId: string): Promise<{
+        id: string;
+        title: string;
+        abstract: string;
+        doi: string;
+        keywords: string[];
+        authors: string[];
+        fieldOfStudy: string;
+        language: string;
+        status: PaperStatus;
+        pdfUrl: string;
+        sourceUrl: string;
+        version: number;
+        isFeatured: boolean;
+        viewsCount: number;
+        downloadsCount: number;
+        citationsCount: number;
+        publishedAt: Date;
+        createdAt: Date;
+        updatedAt: Date;
+        author: {
+            id: string;
+            fullName: string;
+            displayName: string;
+            institution: string;
+            avatarUrl: string;
+        };
+    }[]>;
+    create(userId: string, dto: CreatePaperDto): Promise<any>;
+    update(id: string, userId: string, dto: UpdatePaperDto): Promise<any>;
+    submit(id: string, userId: string): Promise<any>;
+    attest(id: string, userId: string, dto: AttestDto): Promise<PaperAttestation>;
+    publish(id: string, userId: string): Promise<any>;
+    newVersion(id: string, userId: string, dto: NewVersionDto): Promise<any>;
+    archive(id: string, userId: string): Promise<any>;
+    remove(id: string, userId: string): Promise<void>;
+    trackDownload(id: string): Promise<void>;
+    private scheduleViewIncrement;
+    private getOwned;
+    private generateDoi;
+    private toPublic;
+    private toDetail;
+}

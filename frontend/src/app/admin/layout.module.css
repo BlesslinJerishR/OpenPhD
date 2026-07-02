@@ -1,0 +1,124 @@
+.shell {
+  display: grid;
+  grid-template-columns: 248px 1fr;
+  min-height: 100vh;
+}
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 16px;
+  border-right: 1px solid var(--colorLine);
+  background: var(--colorSurface);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fontHero);
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--colorInk);
+}
+.brandMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #000;
+  color: #fff;
+  border-radius: 8px;
+}
+.brandText {
+  letter-spacing: -0.02em;
+}
+.brandTag {
+  margin-top: 6px;
+  margin-left: 40px;
+  font-family: var(--fontText);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--colorFaint);
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 28px;
+  flex: 1;
+}
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radiusMd);
+  font-family: var(--fontText);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--colorMuted);
+  transition: all 0.15s ease;
+}
+.navItem:hover {
+  color: var(--colorInk);
+  background: var(--colorHover);
+}
+.navItemActive {
+  color: #000;
+  background: #fff;
+  border: 1px solid var(--colorLine);
+  font-weight: 600;
+  box-shadow: var(--shadowSm);
+}
+.exitLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radiusMd);
+  font-family: var(--fontText);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--colorMuted);
+  transition: all 0.15s ease;
+}
+.exitLink:hover {
+  color: var(--colorInk);
+  background: var(--colorHover);
+}
+.main {
+  padding: 36px 40px;
+  overflow-x: hidden;
+}
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 0;
+  }
+  .main {
+    padding: 24px 18px;
+  }
+}

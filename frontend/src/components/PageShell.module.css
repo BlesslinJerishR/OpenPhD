@@ -1,0 +1,25 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.main {
+  flex: 1;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  width: 100%;
+}
+.default {
+  max-width: var(--maxWidth);
+}
+.read {
+  max-width: var(--maxWidthRead);
+}
+.wide {
+  max-width: 1320px;
+}
+@media (max-width: 720px) {
+  .main {
+    padding: 28px 16px 48px;
+  }
+}

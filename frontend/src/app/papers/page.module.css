@@ -1,0 +1,223 @@
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.eyebrow {
+  font-family: var(--fontText);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--colorFaint);
+}
+.title {
+  font-family: var(--fontHero);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.subtitle {
+  font-family: var(--fontText);
+  font-size: 15px;
+  color: var(--colorMuted);
+  max-width: 520px;
+  margin-top: 4px;
+}
+.headerStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--colorLine);
+  background: #fff;
+  font-family: var(--fontText);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--colorMuted);
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.search {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+.searchIcon {
+  position: absolute;
+  left: 16px;
+  color: var(--colorFaint);
+  pointer-events: none;
+}
+.searchInput {
+  width: 100%;
+  padding: 14px 44px 14px 48px;
+  border: 1px solid var(--colorLine);
+  border-radius: var(--radiusLg);
+  background: #fff;
+  font-family: var(--fontText);
+  font-size: 15px;
+  color: var(--colorInk);
+  transition: all 0.15s ease;
+  outline: none;
+}
+.searchInput:focus {
+  border-color: var(--colorInk);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+.clearBtn {
+  position: absolute;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--colorFaint);
+}
+.clearBtn:hover {
+  color: #000;
+  background: var(--colorHover);
+}
+
+.filterBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px;
+  border-radius: var(--radiusLg);
+  border: 1px solid var(--colorLine);
+  background: #fff;
+  font-family: var(--fontText);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--colorInk);
+  transition: all 0.15s ease;
+}
+.filterBtn:hover {
+  background: var(--colorHover);
+}
+.filterBtnActive {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.filterPanel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  padding: 20px;
+  border: 1px solid var(--colorLine);
+  border-radius: var(--radiusLg);
+  background: var(--colorSurface);
+  margin-bottom: 28px;
+}
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 220px;
+}
+.filterLabel {
+  font-family: var(--fontText);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--colorFaint);
+}
+.select {
+  padding: 11px 14px;
+  border: 1px solid var(--colorLine);
+  border-radius: var(--radiusMd);
+  background: #fff;
+  font-family: var(--fontText);
+  font-size: 14px;
+  color: var(--colorInk);
+  outline: none;
+}
+.select:focus {
+  border-color: var(--colorInk);
+}
+.sortRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sortChip {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--colorLine);
+  background: #fff;
+  font-family: var(--fontText);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--colorMuted);
+  transition: all 0.15s ease;
+}
+.sortChip:hover {
+  color: var(--colorInk);
+  border-color: var(--colorInk);
+}
+.sortChipActive {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+.resetBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radiusMd);
+  font-family: var(--fontText);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--colorMuted);
+  margin-left: auto;
+}
+.resetBtn:hover {
+  color: #000;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+@media (max-width: 980px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .title {
+    font-size: 30px;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

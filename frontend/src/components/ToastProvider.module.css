@@ -1,0 +1,75 @@
+.stack {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+  max-width: 380px;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #ffffff;
+  border: 1px solid var(--colorLine);
+  border-radius: var(--radiusMd);
+  box-shadow: var(--shadowLg);
+  font-family: var(--fontText);
+  font-size: 14px;
+  color: var(--colorInk);
+  animation: slideIn 0.22s ease;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.success .icon {
+  color: #000;
+}
+.error .icon {
+  color: #000;
+  background: #f0f0f0;
+  border-radius: 6px;
+  padding: 2px;
+}
+.info .icon {
+  color: var(--colorMuted);
+}
+
+.message {
+  flex: 1;
+  line-height: 1.4;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 6px;
+  color: var(--colorFaint);
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.close:hover {
+  color: #000;
+  background: var(--colorHover);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

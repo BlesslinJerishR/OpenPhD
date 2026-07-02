@@ -1,0 +1,123 @@
+:root {
+  --colorBg: #ffffff;
+  --colorFg: #000000;
+  --colorInk: #0a0a0a;
+  --colorMuted: #6b6b6b;
+  --colorFaint: #9a9a9a;
+  --colorLine: #e6e6e6;
+  --colorLineStrong: #111111;
+  --colorSurface: #fafafa;
+  --colorSurfaceAlt: #f4f4f4;
+  --colorHover: #f0f0f0;
+  --colorInverse: #ffffff;
+  --fontHero: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --fontText: 'Inconsolata', ui-monospace, monospace;
+  --radiusSm: 6px;
+  --radiusMd: 10px;
+  --radiusLg: 16px;
+  --radiusXl: 24px;
+  --shadowSm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadowMd: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --shadowLg: 0 12px 40px rgba(0, 0, 0, 0.1);
+  --space1: 4px;
+  --space2: 8px;
+  --space3: 12px;
+  --space4: 16px;
+  --space5: 20px;
+  --space6: 24px;
+  --space8: 32px;
+  --space10: 40px;
+  --space12: 48px;
+  --space16: 64px;
+  --space20: 80px;
+  --maxWidth: 1200px;
+  --maxWidthRead: 760px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--colorBg);
+  color: var(--colorFg);
+  font-family: var(--fontText);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fontHero);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--colorInk);
+}
+
+::selection {
+  background: #000;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--colorSurface);
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5b5b5;
+}

@@ -1,0 +1,226 @@
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+.eyebrow {
+  font-family: var(--fontText);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--colorFaint);
+}
+.title {
+  font-family: var(--fontHero);
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-top: 8px;
+}
+.subtitle {
+  font-family: var(--fontText);
+  font-size: 15px;
+  color: var(--colorMuted);
+  margin-top: 6px;
+  max-width: 520px;
+}
+.newBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--radiusMd);
+  background: #000;
+  color: #fff;
+  font-family: var(--fontText);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.newBtn:hover {
+  background: #1a1a1a;
+  transform: translateY(-1px);
+  box-shadow: var(--shadowMd);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sectionTitle {
+  font-family: var(--fontHero);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--colorInk);
+}
+.sectionCount {
+  font-family: var(--fontText);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--colorMuted);
+  background: var(--colorSurfaceAlt);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
+.sectionEmpty {
+  font-family: var(--fontText);
+  font-size: 14px;
+  color: var(--colorFaint);
+  padding: 20px 0;
+}
+
+.table {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--colorLine);
+  border-radius: var(--radiusLg);
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--colorLine);
+  transition: background 0.15s ease;
+}
+.row:last-child {
+  border-bottom: none;
+}
+.row:hover {
+  background: var(--colorSurface);
+}
+.rowMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rowTop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.featured {
+  font-family: var(--fontText);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #000;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.version {
+  font-family: var(--fontText);
+  font-size: 12px;
+  color: var(--colorFaint);
+}
+.rowTitle {
+  font-family: var(--fontHero);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--colorInk);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rowMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--fontText);
+  font-size: 13px;
+  color: var(--colorMuted);
+}
+.dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--colorFaint);
+}
+.inlineStat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rowActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rowBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radiusMd);
+  color: var(--colorMuted);
+  border: 1px solid var(--colorLine);
+  transition: all 0.15s ease;
+}
+.rowBtn:hover {
+  color: #000;
+  background: var(--colorHover);
+}
+.menuWrap {
+  position: relative;
+}
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 160px;
+  background: #fff;
+  border: 1px solid var(--colorLine);
+  border-radius: var(--radiusMd);
+  box-shadow: var(--shadowLg);
+  padding: 6px;
+  z-index: 20;
+}
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radiusSm);
+  font-family: var(--fontText);
+  font-size: 13px;
+  color: var(--colorInk);
+  text-align: left;
+}
+.menuItem:hover {
+  background: var(--colorHover);
+}
+
+@media (max-width: 720px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .title {
+    font-size: 28px;
+  }
+  .row {
+    flex-wrap: wrap;
+  }
+}
